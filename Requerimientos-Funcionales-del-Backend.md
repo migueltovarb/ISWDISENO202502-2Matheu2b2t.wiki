@@ -41,7 +41,4 @@ Cada requerimiento incluye **entradas/salidas** pensadas para **API REST** con J
 - **Base de datos:** 5 tablas principales para MVP: `users`, `zones`, `devices`, `access_rules`, `events` (+ `visitor_passes` si se usa RF-13).
 - **Errores JSON:** `{ "error": "mensaje", "code": "VALIDATION_ERROR" }`.
 
-> **Tip rápido:** empieza por **RF-02 (login)**, **RF-01 (registro)**, **RF-07 (zonas)**, **RF-06 (dispositivos)** y luego **RF-09/10 (eventos)**.  
-> Con eso ya puedes **probar fin a fin** el flujo de acceso con Postman.
-
 ---
