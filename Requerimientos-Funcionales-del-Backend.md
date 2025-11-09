@@ -1,4 +1,4 @@
-# 📋 Requerimientos Funcionales del Backend — SmartAccessControl (Proyecto Universitario)
+# 📋 Requerimientos Funcionales del Backend — SmartAccessControl
 
 Esta sección define los **requerimientos funcionales** del sistema de Control de Acceso para Edificios, con foco en un backend **simple de implementar** (MVP académico).  
 Cada requerimiento incluye **entradas/salidas** pensadas para **API REST** con JSON.
