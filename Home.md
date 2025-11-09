@@ -69,3 +69,52 @@ El proyecto se desarrolla bajo principios de **bajo acoplamiento**, **alta cohes
 | HU014 | Generar reporte por usuario | Como **administrador**, quiero generar un reporte con los accesos realizados por un usuario específico, para fines de auditoría. | - Debe poder seleccionarse el usuario desde un listado. <br> - Mostrar todas sus entradas y salidas con fecha, hora y zona. <br> - Permitir exportar el reporte. | Could Have |
 
 ---
+## 🛠 Alcance y Funcionalidades Clave
+
+El sistema ofrecerá soporte para las siguientes operaciones:
+
+- **Gestión de Usuarios y Roles:** registro, autenticación segura (residentes, visitantes, guardias, administradores) y administración de permisos.
+- **Control de Accesos:** validación por **tarjeta/código/biometría**, autorización por zona/horario y **registro de entradas/salidas**.
+- **Administración de Dispositivos y Zonas:** alta/edición/estado de lectores, cerraduras, cámaras y asignación a zonas.
+- **Monitoreo y Alertas:** panel de eventos en tiempo real e intentos fallidos (acceso denegado).
+- **Reportes y Auditoría:** exportación CSV/PDF por fecha, usuario, zona e intentos fallidos.
+- **Seguridad y Autenticación:** **JWT** para sesiones seguras y políticas de contraseña.
+
+> Todas las funcionalidades se expondrán como **API REST** usando métodos **GET, POST, PUT, DELETE**, probadas con **Postman**.
+
+---
+
+## 💻 Tecnologías y Arquitectura
+
+**Stack técnico (backend):**
+- **Lenguaje:** Java 17  
+- **Framework:** Spring Boot  
+- **Gestor de dependencias:** Maven  
+- **Base de datos:** PostgreSQL (eventos y configuración)  
+- **Autenticación:** JWT + Refresh Tokens  
+- **Pruebas y peticiones:** JUnit 5, Postman  
+- **Control de versiones:** Git & GitHub  
+- **Contenedores:** Docker (futuro)
+
+**Arquitectura en capas:**
+- **API (Controller):** endpoints REST.
+- **Servicio (Domain/Use Cases):** reglas de negocio y validaciones (bajo acoplamiento, alta cohesión).
+- **Persistencia (Repository):** acceso a datos vía JPA.
+- **Infraestructura:** mapeos, seguridad, configuración.
+
+---
+
+## 🚧 Estado Actual
+
+- 📌 **Análisis y modelo UML** definidos (actores, casos de uso, clases y componentes).  
+- 🔧 Implementación inicial de **endpoints de autenticación** y **registro de eventos de acceso**.  
+- 🧪 Colección de **Postman** en progreso para pruebas de API.  
+- 📈 Próximo: módulo de **dispositivos y zonas**, y reportes exportables.
+
+> Esta wiki se actualizará continuamente conforme avancen el desarrollo e integración del sistema.
+
+---
+
+✍️ **Autor:** Johnatan Matheu Ruales Galvis  
+🎓 **Proyecto académico — Ingeniería de Software (UCC), 2025**  
+📆 **Estado:** En desarrollo
