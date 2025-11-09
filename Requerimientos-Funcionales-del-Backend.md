@@ -3,8 +3,7 @@
 Esta sección define los **requerimientos funcionales** del sistema de Control de Acceso para Edificios, con foco en un backend **simple de implementar** (MVP académico).  
 Cada requerimiento incluye **entradas/salidas** pensadas para **API REST** con JSON.
 
-> **Alcance:** Proyecto universitario (no producción).  
-> **Autenticación recomendada:** JWT sencillo (access token + expiración corta).
+
 
 ---
 
