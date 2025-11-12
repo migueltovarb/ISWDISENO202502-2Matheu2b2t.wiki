@@ -36,5 +36,5 @@ Cada escenario describe una situación concreta, su estímulo, respuesta esperad
 
 ---
 
-✍️ **Autor:** Matheu Ruales  
+✍️ **Autor:** Johnatan Matheu Ruales Galvis
 🎓 **Proyecto académico — Ingeniería de Software, 2025**
