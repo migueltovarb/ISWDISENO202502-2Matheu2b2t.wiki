@@ -26,3 +26,57 @@ Desarrollar un **API Backend RESTful** que funcione como núcleo del **Sistema I
 
 El backend se fundamenta en principios de **bajo acoplamiento**, **alta cohesión** y **arquitectura limpia**, asegurando un diseño orientado a la **seguridad, mantenibilidad y escalabilidad**.  
 Su diseño modular permitirá futuras integraciones con sistemas biométricos, controladores de acceso físicos o aplicaciones móviles complementarias.
+---
+# 🧠 Historias de Usuario – Sistema Inteligente de Control de Acceso a Edificios (SICAE)
+
+---
+
+## 🧩 Módulo 1: Autenticación y Gestión de Usuario
+
+| ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
+|----|----------------------|--------------|--------------------------|------------|
+| **HU001** | **Registro de usuario administrador** | Como administrador, quiero poder registrarme en el sistema con mis datos personales y credenciales seguras, para gestionar el control de acceso. | - El sistema debe mostrar un formulario con los campos: Nombre completo, Correo institucional y Contraseña. <br> - La contraseña debe tener al menos 8 caracteres, incluyendo una mayúscula, una minúscula y un número. <br> - Si los datos son válidos, el sistema crea la cuenta y redirige al panel de control. <br> - Si el correo ya está registrado, mostrar mensaje de error. | Must Have |
+| **HU002** | **Inicio de sesión** | Como usuario registrado, quiero iniciar sesión con mi correo y contraseña, para acceder a las funcionalidades del sistema. | - El sistema debe validar las credenciales y generar un token de sesión. <br> - Si las credenciales son incorrectas, mostrar “Correo o contraseña inválidos”. <br> - La sesión debe mantenerse activa hasta que el usuario cierre sesión o el token expire. | Must Have |
+| **HU003** | **Recuperar contraseña** | Como usuario, quiero recuperar mi contraseña en caso de olvidarla, para volver a acceder a mi cuenta. | - Debe existir la opción “¿Olvidaste tu contraseña?” en la pantalla de login. <br> - El sistema solicitará el correo registrado y enviará un enlace temporal de recuperación. <br> - El enlace permitirá definir una nueva contraseña segura. | Should Have |
+| **HU004** | **Cerrar sesión** | Como usuario autenticado, quiero cerrar mi sesión para proteger mi cuenta y datos. | - El sistema debe permitir cerrar sesión desde cualquier pantalla. <br> - Al hacerlo, el token debe invalidarse y redirigir al inicio. | Must Have |
+
+---
+
+## 🧱 Módulo 2: Gestión de Personas y Credenciales
+
+| ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
+|----|----------------------|--------------|--------------------------|------------|
+| **HU005** | **Registrar persona** | Como administrador, quiero registrar a empleados, contratistas o visitantes con su información básica, para gestionar sus permisos de acceso. | - El formulario debe incluir: Nombre, Tipo de persona (Empleado, Visitante, Contratista) y Documento. <br> - Validar campos obligatorios antes de guardar. <br> - Mostrar confirmación “Persona registrada correctamente.” | Must Have |
+| **HU006** | **Asignar credencial QR** | Como usuario autenticado, quiero generar un **código QR de un solo uso** para acceder al edificio, de manera segura y temporal. | - El usuario debe poder generar el QR desde su panel personal. <br> - El QR debe tener tiempo de validez limitado (ej. 1 minuto). <br> - El token debe invalidarse automáticamente al ser usado o expirar. <br> - Mostrar mensaje “Código QR generado exitosamente.” | Must Have |
+| **HU007** | **Revocar credencial** | Como administrador, quiero revocar la credencial de una persona, para impedir su acceso al edificio. | - El sistema debe permitir cambiar el estado de la credencial a “Inactiva”. <br> - Una credencial revocada no debe ser validada. <br> - Registrar evento de revocación en la bitácora. | Should Have |
+| **HU008** | **Visualizar credenciales activas** | Como administrador, quiero ver una lista de las credenciales activas, para tener control sobre los accesos permitidos. | - El sistema debe mostrar un listado filtrable por tipo de persona o estado. <br> - Mostrar datos básicos: nombre, tipo, fecha de creación y estado de la credencial. | Could Have |
+
+---
+
+## 🚪 Módulo 3: Puntos de Acceso y Validación
+
+| ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
+|----|----------------------|--------------|--------------------------|------------|
+| **HU009** | **Registrar punto de acceso** | Como administrador, quiero registrar los puntos de acceso del edificio (puertas, torniquetes), para controlar y monitorear las entradas. | - El formulario debe incluir: Nombre del punto, Ubicación y Tipo. <br> - El sistema debe permitir editar o eliminar puntos. <br> - Validar que no se dupliquen nombres. | Must Have |
+| **HU010** | **Validar QR en el punto de acceso** | Como dispositivo lector, quiero enviar el código QR escaneado al backend, para validar si la persona tiene permiso de ingreso. | - El lector debe enviar el QR al endpoint de validación. <br> - El backend verifica autenticidad, expiración y uso del token. <br> - Devuelve respuesta: “Acceso permitido” o “Acceso denegado” con motivo. <br> - Registrar el resultado en la tabla de eventos. | Must Have |
+| **HU011** | **Sincronizar dispositivos de acceso** | Como administrador, quiero sincronizar los puntos de acceso con el sistema, para mantener actualizada la lista de lectores activos. | - Cada punto de acceso debe tener una clave de autenticación (API Key). <br> - El sistema debe permitir actualizar o desactivar dispositivos. | Should Have |
+
+---
+
+## 📊 Módulo 4: Registro y Monitoreo de Eventos
+
+| ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
+|----|----------------------|--------------|--------------------------|------------|
+| **HU012** | **Registrar evento de acceso** | Como sistema, quiero almacenar cada intento de ingreso (permitido o denegado), para mantener trazabilidad. | - Cada evento debe registrar: Fecha y hora, Persona, Punto de acceso, Resultado, Motivo. <br> - Los datos deben almacenarse automáticamente tras la validación. | Must Have |
+| **HU013** | **Visualizar historial de accesos** | Como administrador, quiero consultar un historial filtrado por persona, fecha o punto de acceso, para realizar auditorías. | - El sistema debe mostrar un listado con filtros por fecha, usuario y resultado. <br> - Debe incluir exportación a CSV o PDF. | Should Have |
+| **HU014** | **Dashboard de actividad** | Como administrador, quiero visualizar un tablero con métricas (accesos por hora, intentos fallidos, usuarios más frecuentes), para monitorear el sistema. | - Debe mostrar gráficos básicos de actividad. <br> - Los datos deben actualizarse automáticamente cada cierto intervalo. | Could Have |
+
+---
+
+## 🧮 Módulo 5: Reportes y Administración
+
+| ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
+|----|----------------------|--------------|--------------------------|------------|
+| **HU015** | **Generar reporte de accesos** | Como administrador, quiero generar reportes detallados de accesos por día, semana o mes, para análisis y control. | - Permitir seleccionar rango de fechas. <br> - Mostrar totales de accesos permitidos y denegados. <br> - Opción para exportar el reporte. | Should Have |
+| **HU016** | **Gestión de roles y permisos** | Como administrador, quiero definir los roles del sistema (Administrador, Seguridad, Visitante), para controlar qué acciones puede realizar cada usuario. | - El sistema debe restringir funciones según el rol. <br> - Solo los administradores pueden modificar roles o permisos. | Must Have |
+| **HU017** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - Registrar la alerta como evento crítico. | Could Have |
