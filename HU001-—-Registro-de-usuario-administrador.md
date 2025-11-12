@@ -12,7 +12,3 @@ Como **administrador**, quiero poder registrarme en el sistema con mis datos per
 - El correo **no debe estar registrado** previamente.
 - Si los datos son válidos, se **crea la cuenta** y se redirige al **panel de control**.
 - Si falla la validación, se muestra **mensaje claro** por campo.
-
-## Datos de Entrada (ejemplo JSON)
-```json
-{ "nombre": "Ana Pérez", "correo": "ana@institucion.edu", "password": "Clave123" }
