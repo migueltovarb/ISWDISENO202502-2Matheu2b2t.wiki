@@ -57,7 +57,7 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 
 | ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
 |----|----------------------|--------------|--------------------------|------------|
-| **HU010** | **Validar QR en el punto de acceso** | Como dispositivo lector, quiero enviar el código QR escaneado al backend, para validar si la persona tiene permiso de ingreso. | - El lector debe enviar el QR al endpoint de validación. <br> - El backend verifica autenticidad, expiración y uso del token. <br> - Devuelve respuesta: “Acceso permitido” o “Acceso denegado” con motivo. <br> - Registrar el resultado en la tabla de eventos. | Must Have |
+| **HU009** | **Validar QR en el punto de acceso** | Como dispositivo lector, quiero enviar el código QR escaneado al backend, para validar si la persona tiene permiso de ingreso. | - El lector debe enviar el QR al endpoint de validación. <br> - El backend verifica autenticidad, expiración y uso del token. <br> - Devuelve respuesta: “Acceso permitido” o “Acceso denegado” con motivo. <br> - Registrar el resultado en la tabla de eventos. | Must Have |
 
 ---
 
@@ -65,9 +65,9 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 
 | ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
 |----|----------------------|--------------|--------------------------|------------|
-| **HU012** | **Registrar evento de acceso** | Como sistema, quiero almacenar cada intento de ingreso (permitido o denegado), para mantener trazabilidad. | - Cada evento debe registrar: Fecha y hora, Persona, Punto de acceso, Resultado, Motivo. <br> - Los datos deben almacenarse automáticamente tras la validación. | Must Have |
-| **HU013** | **Visualizar historial de accesos** | Como administrador, quiero consultar un historial filtrado por persona, fecha o punto de acceso, para realizar auditorías. | - El sistema debe mostrar un listado con filtros por fecha, usuario y resultado. <br> - Debe incluir exportación a CSV o PDF. | Should Have |
-| **HU014** | **Dashboard de actividad** | Como administrador, quiero visualizar un tablero con métricas (accesos por hora, intentos fallidos, usuarios más frecuentes), para monitorear el sistema. | - Debe mostrar gráficos básicos de actividad. <br> - Los datos deben actualizarse automáticamente cada cierto intervalo. | Could Have |
+| **HU010** | **Registrar evento de acceso** | Como sistema, quiero almacenar cada intento de ingreso (permitido o denegado), para mantener trazabilidad. | - Cada evento debe registrar: Fecha y hora, Persona, Punto de acceso, Resultado, Motivo. <br> - Los datos deben almacenarse automáticamente tras la validación. | Must Have |
+| **HU011** | **Visualizar historial de accesos** | Como administrador, quiero consultar un historial filtrado por persona, fecha o punto de acceso, para realizar auditorías. | - El sistema debe mostrar un listado con filtros por fecha, usuario y resultado. <br> - Debe incluir exportación a CSV o PDF. | Should Have |
+| **HU012** | **Dashboard de actividad** | Como administrador, quiero visualizar un tablero con métricas (accesos por hora, intentos fallidos, usuarios más frecuentes), para monitorear el sistema. | - Debe mostrar gráficos básicos de actividad. <br> - Los datos deben actualizarse automáticamente cada cierto intervalo. | Could Have |
 
 ---
 
@@ -75,9 +75,9 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 
 | ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
 |----|----------------------|--------------|--------------------------|------------|
-| **HU015** | **Generar reporte de accesos** | Como administrador, quiero generar reportes detallados de accesos por día, semana o mes, para análisis y control. | - Permitir seleccionar rango de fechas. <br> - Mostrar totales de accesos permitidos y denegados. <br> - Opción para exportar el reporte. | Should Have |
-| **HU016** | **Gestión de roles y permisos** | Como administrador, quiero definir los roles del sistema (Administrador, Seguridad, Visitante), para controlar qué acciones puede realizar cada usuario. | - El sistema debe restringir funciones según el rol. <br> - Solo los administradores pueden modificar roles o permisos. | Must Have |
-| **HU017** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - Registrar la alerta como evento crítico. | Could Have |
+| **HU013** | **Generar reporte de accesos** | Como administrador, quiero generar reportes detallados de accesos por día, semana o mes, para análisis y control. | - Permitir seleccionar rango de fechas. <br> - Mostrar totales de accesos permitidos y denegados. <br> - Opción para exportar el reporte. | Should Have |
+| **HU014** | **Gestión de roles y permisos** | Como administrador, quiero definir los roles del sistema (Administrador, Seguridad, Visitante), para controlar qué acciones puede realizar cada usuario. | - El sistema debe restringir funciones según el rol. <br> - Solo los administradores pueden modificar roles o permisos. | Must Have |
+| **HU015** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - Registrar la alerta como evento crítico. | Could Have |
 --
 # 🛠 Alcance y Funcionalidades Clave
 
