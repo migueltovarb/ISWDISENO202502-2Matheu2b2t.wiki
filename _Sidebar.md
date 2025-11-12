@@ -9,9 +9,8 @@
 
 ### 📌 General
 - [[Home]]
+- [[Catálogo de Historias de Usuario]]
 - [[User Story Map]]
-- [[Requerimientos Funcionales del Backend]]
-- [[Escenarios de Calidad del Sistema SICAE]]
 
 ### 🧩 Modelado y Diseño
 - [[Diagrama de Contexto]]
@@ -39,4 +38,12 @@
 
 </details>
 
+### 🧪 Backend y Calidad
+- [[Requerimientos Funcionales del Backend]]
+- [[Escenarios de Calidad del Sistema SICAE]]
+
 ---
+
+<div align="center">
+  <sub>Tip: usa <b>Ctrl/⌘ + F</b> para buscar por código (p. ej., “HU011”).</sub>
+</div>
