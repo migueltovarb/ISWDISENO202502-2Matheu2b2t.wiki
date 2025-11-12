@@ -1,3 +1,5 @@
-| **Título** | **ID** | **Historia de Usuario** | **Descripción** | **Criterios de Aceptación** | **Prioridad** |
-|---|---|---|---|---|---|
-| Historia Usuario 001 — Registro de usuario administrador | **HU001** | **Registro de usuario administrador** | Como **administrador**, quiero poder registrarme en el sistema con mis datos personales y credenciales seguras, para **gestionar el control de acceso**. | CA-1: Formulario con **Nombre completo**, **Correo institucional**, **Contraseña**.<br>CA-2: La contraseña cumple política (**≥8** caracteres, **1 mayúscula**, **1 minúscula**, **1 número**) y **no** contiene el nombre/correo.<br>CA-3: Validar **formato** y **dominio permitido** del correo (configurable).<br>CA-4: Si no existe usuario con ese correo → **crear cuenta** y **redirigir al panel**.<br>CA-5: Si el correo ya existe → **mensaje claro** por campo (**“Correo ya registrado”**).<br>CA-6: Registrar auditoría: **fecha**, **ip**, **usuarioId** (si aplica). | **Must Have** |
+| **ID** | **Historia de Usuario** | **Descripción** |
+|---|---|---|
+| **HU001** | **Registro de usuario administrador** | Como **administrador**, quiero registrarme con mis datos y credenciales seguras para **gestionar el control de acceso**. |
+| **Criterios de Aceptación** | <ul><li>Formulario con: <b>Nombre completo</b>, <b>Correo institucional</b>, <b>Contraseña</b>.</li><li>Contraseña con <b>mín. 8</b> caracteres, <b>1 mayúscula</b>, <b>1 minúscula</b>, <b>1 número</b>.</li><li>Validar que el <b>correo no esté registrado</b> previamente.</li><li>Si es válido: crear cuenta y <b>redirigir al panel</b>.</li><li>Si hay error: <b>mensaje claro</b> por campo.</li></ul> |  |
+| **Prioridad** | Must Have |  |
