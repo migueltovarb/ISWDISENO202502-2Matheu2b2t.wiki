@@ -22,7 +22,3 @@
 - [[Escenarios de Calidad del Sistema SICAE]]
 
 ---
-
-<div align="center">
-  <sub>💡 <b>Tip:</b> Usa <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>F</kbd> para buscar páginas</sub>
-</div>
