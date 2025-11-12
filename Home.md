@@ -80,3 +80,85 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 | **HU015** | **Generar reporte de accesos** | Como administrador, quiero generar reportes detallados de accesos por día, semana o mes, para análisis y control. | - Permitir seleccionar rango de fechas. <br> - Mostrar totales de accesos permitidos y denegados. <br> - Opción para exportar el reporte. | Should Have |
 | **HU016** | **Gestión de roles y permisos** | Como administrador, quiero definir los roles del sistema (Administrador, Seguridad, Visitante), para controlar qué acciones puede realizar cada usuario. | - El sistema debe restringir funciones según el rol. <br> - Solo los administradores pueden modificar roles o permisos. | Must Have |
 | **HU017** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - Registrar la alerta como evento crítico. | Could Have |
+---
+# 🛠 Alcance y Funcionalidades Clave
+
+El sistema **SICAE (Sistema Inteligente de Control de Acceso a Edificios)** ofrecerá soporte para las siguientes operaciones principales:
+
+### 👤 Gestión de Usuarios
+- Registro y autenticación segura de administradores, personal de seguridad y visitantes.  
+- Recuperación y actualización de credenciales personales.  
+- Control de roles y permisos de acceso (Administrador, Seguridad, Visitante).
+
+### 🧾 Gestión de Personas y Credenciales
+- Registro de personas (empleados, contratistas o visitantes).  
+- Generación de **códigos QR temporales de un solo uso** como credenciales digitales de acceso.  
+- Revocación o reactivación de credenciales activas.  
+- Consulta de credenciales activas y su historial.
+
+### 🚪 Gestión de Puntos de Acceso
+- Registro y administración de puntos de acceso (puertas, torniquetes o estaciones de entrada).  
+- Configuración de identificadores y ubicación física de cada punto.  
+- Validación de autenticidad de los dispositivos lectores mediante API Keys.
+
+### 🔍 Validación de Accesos
+- Recepción y validación de códigos QR enviados desde los dispositivos de acceso.  
+- Verificación de vigencia, autenticidad y uso del token QR.  
+- Registro automático del evento (fecha, hora, resultado, motivo).  
+- Respuesta inmediata al lector: **“Acceso permitido”** o **“Acceso denegado”**.
+
+### 📊 Registro y Reportes de Eventos
+- Almacenamiento de todos los intentos de acceso (exitosos o fallidos).  
+- Filtros por persona, fecha, punto de acceso o resultado.  
+- Generación de reportes de actividad y exportación a formatos estándar (CSV o PDF).  
+- Tablero visual (dashboard) con métricas de actividad general.
+
+### 🔐 Seguridad y Autenticación
+- Implementación de **tokens JWT** para sesiones seguras y comunicación autenticada.  
+- Protección de endpoints sensibles según el rol del usuario.  
+- Control de expiración y revocación de sesiones activas.  
+- Comunicación cifrada entre frontend, backend y dispositivos lectores.
+
+Cada módulo será probado mediante peticiones **GET**, **POST**, **PUT** y **DELETE** desde herramientas como **Postman**, simulando el consumo de la API y validando su comportamiento esperado.
+
+---
+
+# 💻 Tecnologías y Arquitectura
+
+El backend de **SICAE** está construido utilizando tecnologías modernas orientadas a servicios distribuidos y escalables:
+
+| Componente | Tecnología | Descripción |
+|-------------|-------------|-------------|
+| **Lenguaje** | Java 17 | Lenguaje principal del backend |
+| **Framework** | Spring Boot | Framework para desarrollo rápido de APIs REST |
+| **Gestor de dependencias** | Maven | Administración de librerías y dependencias |
+| **Base de Datos** | PostgreSQL | Almacenamiento relacional de personas, accesos y credenciales |
+| **Frontend** | React + TypeScript | Interfaz web de administración y generación de QR |
+| **Pruebas y peticiones** | Postman | Validación de endpoints REST y flujo de datos |
+| **Control de versiones** | Git & GitHub | Repositorio colaborativo y versionamiento del código |
+| **Contenedores (futuro)** | Docker | Despliegue de servicios en entornos portables |
+| **Seguridad** | JWT + HTTPS | Autenticación y transporte seguro de información |
+
+El sistema sigue una **arquitectura en capas**:
+- **Capa de Controladores (API REST):** recibe y procesa las peticiones HTTP.  
+- **Capa de Servicio:** implementa la lógica de negocio y validación de accesos.  
+- **Capa de Persistencia:** maneja la interacción con la base de datos a través de JPA/Hibernate.  
+- **Capa de Seguridad:** gestiona la autenticación, autorización y emisión de tokens.  
+
+Esta estructura permite mantener **bajo acoplamiento, alta cohesión** y facilita futuras integraciones con dispositivos físicos, aplicaciones móviles o sistemas biométricos.
+
+---
+
+# 🚧 Estado Actual
+
+El proyecto se encuentra actualmente en **fase de desarrollo del backend**.  
+Se han definido los **requerimientos funcionales**, las **historias de usuario** y los **diagramas UML base** (Contexto, Componentes y Clases).  
+En esta etapa se implementan los endpoints principales para la gestión de usuarios, credenciales QR y registro de eventos de acceso.
+
+La wiki se actualizará constantemente conforme avance el desarrollo, la integración del frontend y la conexión con los dispositivos de validación.
+
+---
+
+✍️ **Autor:** Johnatan Matheu Ruales Galvis  
+🎓 **Proyecto académico — Ingeniería de Software, 2025**  
+📆 **Estado:** En desarrollo
