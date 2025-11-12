@@ -8,7 +8,7 @@
 ### 🔐 Autenticación
 | | | |
 |---|---|---|
-| **🟣 HU001**<br>**Registro de usuario administrador**<br>[[HU001 - [HU001 — Registro de usuario administrador](https://github.com/migueltovarb/ISWDISENO202502-2Matheu2b2t/wiki/HU001-—-Registro-de-usuario-administrador)| ➡️ Abrir historia]] | **🟣 HU002**<br>**Inicio de sesión**<br>[[HU002 - Inicio de sesión \| ➡️ Abrir historia]] | **🟣 HU003**<br>**Recuperar contraseña**<br>[[HU003 - Recuperar contraseña \| ➡️ Abrir historia]] |
+| **🟣 HU001**<br>**Registro de usuario administrador**<br>[[[HU001 — Registro de usuario administrador](https://github.com/migueltovarb/ISWDISENO202502-2Matheu2b2t/wiki/HU001-—-Registro-de-usuario-administrador)| ➡️ Abrir historia]] | **🟣 HU002**<br>**Inicio de sesión**<br>[[HU002 - Inicio de sesión \| ➡️ Abrir historia]] | **🟣 HU003**<br>**Recuperar contraseña**<br>[[HU003 - Recuperar contraseña \| ➡️ Abrir historia]] |
 | **🟣 HU004**<br>**Cerrar sesión**<br>[[HU004 - Cerrar sesión \| ➡️ Abrir historia]] |  |  |
 
 ### 🧾 Personas y Credenciales
