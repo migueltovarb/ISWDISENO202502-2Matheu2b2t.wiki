@@ -1,43 +1,36 @@
-# 📋 Requerimientos Funcionales del Backend — SmartAccessControl
+# 📋 Requerimientos Funcionales del Backend — SICAE
 
-Esta sección define los **requerimientos funcionales** del sistema de Control de Acceso para Edificios, con foco en un backend **simple de implementar** (MVP académico).  
-Cada requerimiento incluye **entradas/salidas** pensadas para **API REST** con JSON.
-
-
+Esta sección describe los requerimientos funcionales identificados para el **Sistema Inteligente de Control de Acceso a Edificios (SICAE)**, los cuales definen el comportamiento esperado del backend desde la perspectiva del usuario final y los dispositivos de acceso.
 
 ---
 
-## ✅ Requerimientos Funcionales
-
-| ID    | Nombre del Requerimiento                 | Descripción                                                                                         | Prioridad | Entradas (ejemplo)                                                                                  | Salidas (ejemplo)                                  |
-|-------|------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------|------------------------------------------------------------------------------------------------------|----------------------------------------------------|
-| RF-01 | Registro de usuario                      | Registrar un usuario con rol (residente/guardia/admin).                                             | Alta      | `POST /auth/register` — { nombre, documento, email, password, rol }                                  | 201 Created / {id, nombre, rol} / errores          |
-| RF-02 | Inicio de sesión                         | Autenticación con email y password.                                                                 | Alta      | `POST /auth/login` — { email, password }                                                             | 200 OK / { token, exp } / 401 Unauthorized         |
-| RF-03 | Cerrar sesión                            | Invalidar token activo (opcional en MVP: lato sensu).                                               | Media     | `POST /auth/logout` — (header Authorization)                                                          | 204 No Content                                     |
-| RF-04 | Recuperar/Resetear contraseña            | Generar enlace/código y permitir setear nueva contraseña.                                           | Media     | `POST /auth/forgot` — { email } ; `POST /auth/reset` — { token, newPassword }                        | 200 OK / mensajes de estado                        |
-| RF-05 | CRUD Usuarios (admin)                    | Crear/listar/editar/desactivar usuarios.                                                            | Alta      | `POST/GET/PUT/PATCH /users`                                                                           | 200/201/204 / objetos usuario                      |
-| RF-06 | CRUD Dispositivos                        | Registrar lectores/cerraduras/cámaras y asociarlos a zonas.                                         | Alta      | `POST/GET/PUT/DELETE /devices` — { tipo, ubicacion, zonaId, estado }                                  | 200/201/204 / objeto dispositivo                   |
-| RF-07 | CRUD Zonas                               | Definir zonas/puertas del edificio (lobby, parqueaderos, pisos).                                    | Alta      | `POST/GET/PUT/DELETE /zones` — { nombre, descripcion, horario? }                                      | 200/201/204 / objeto zona                          |
-| RF-08 | Reglas de acceso por rol/usuario         | Asignar permisos de acceso por **zona** y **horario** a roles/usuarios.                             | Alta      | `POST/PUT /access-rules` — { subjectType: "ROL|USER", subjectId, zoneId, horario? }                  | 200/201 / objeto regla                             |
-| RF-09 | Registrar **entrada**                    | Validar credencial (tarjeta/código/biometría) y registrar evento **ENTRY**.                         | Alta      | `POST /access/entry` — { deviceId, credentialType, credentialValue, timestamp? }                     | 200 OK / { status: "AUTHORIZED|DENIED", reason? }  |
-| RF-10 | Registrar **salida**                     | Registrar evento **EXIT** para el mismo usuario (manual o automático).                              | Alta      | `POST /access/exit` — { deviceId, userId? o credentialValue }                                        | 200 OK / confirmación                              |
-| RF-11 | Listado de eventos                       | Consultar **entradas/salidas** con filtros (fecha, zona, usuario, estado).                          | Alta      | `GET /events?from&to&zoneId&userId&status`                                                            | 200 OK / lista JSON                                |
-| RF-12 | Intentos fallidos                        | Consultar intentos de acceso **denegados** (para auditoría básica).                                 | Media     | `GET /events/denied?from&to&zoneId&userId`                                                            | 200 OK / lista JSON                                |
-| RF-13 | Pases de visitante (simple)              | Generar pase temporal (código PIN) con fecha/zonas válidas.                                         | Media     | `POST /visitors/passes` — { nombre, doc, zonasPermitidas[], expiraEn }                               | 201 Created / { passCode, expiraEn }               |
-| RF-14 | Reporte resumido                         | Totales de accesos por fecha/zona/usuario (para tablero).                                           | Media     | `GET /reports/summary?from&to&groupBy=(zone|user|day)`                                               | 200 OK / { series: [...] }                         |
-| RF-15 | Salud del sistema                        | Endpoint para ver estado básico de API/DB (para pruebas).                                           | Baja      | `GET /health`                                                                                         | 200 OK / { api: "UP", db: "UP" }                   |
+| ID | Nombre del Requerimiento | Descripción | Prioridad | Entradas | Salidas |
+|----|----------------------------|--------------|------------|-----------|----------|
+| **RF-01** | **Registrar usuario administrador** | El sistema debe permitir registrar un nuevo usuario administrador con datos básicos (nombre, correo, contraseña) para gestionar el sistema. | Alta | Datos del usuario (JSON vía POST) | Confirmación de registro / Error de validación |
+| **RF-02** | **Iniciar sesión** | El sistema debe permitir que los usuarios se autentiquen mediante correo y contraseña, generando un token JWT de sesión. | Alta | Credenciales (correo, contraseña) | Token JWT / Mensaje de error |
+| **RF-03** | **Registrar persona** | El sistema debe permitir al administrador registrar empleados, contratistas o visitantes con sus datos personales y tipo de acceso. | Alta | Datos de la persona (nombre, tipo, documento) | Confirmación de registro / Error |
+| **RF-04** | **Generar código QR temporal** | El sistema debe generar un **QR de un solo uso** con tiempo de validez limitado para permitir el ingreso de una persona al edificio. | Alta | ID del usuario autenticado | Código QR en JSON / Imagen del QR / Error |
+| **RF-05** | **Validar acceso mediante QR** | El sistema debe validar un código QR recibido desde un lector autorizado, verificando su autenticidad, validez y si ya fue usado. | Alta | Token QR (JSON vía POST desde el lector) | Resultado: “Acceso permitido / denegado” + motivo |
+| **RF-06** | **Registrar evento de acceso** | El sistema debe registrar automáticamente cada intento de acceso (permitido o denegado) con fecha, hora, punto y resultado. | Alta | Datos del evento (automático tras validación) | Confirmación de registro |
+| **RF-07** | **Listar eventos de acceso** | El sistema debe permitir consultar el historial de accesos filtrado por persona, punto o fecha. | Alta | Parámetros de búsqueda (GET) | Lista de eventos en formato JSON |
+| **RF-08** | **Registrar punto de acceso** | El sistema debe permitir registrar nuevos puntos de acceso (puertas, torniquetes, sensores), con su ubicación y tipo. | Media | Datos del punto (nombre, ubicación, tipo) | Confirmación / Error |
+| **RF-09** | **Listar puntos de acceso** | El sistema debe permitir consultar todos los puntos de acceso registrados. | Media | Solicitud de listado (GET) | Lista de puntos en JSON |
+| **RF-10** | **Revocar credencial** | El sistema debe permitir a un administrador desactivar una credencial activa para impedir futuros accesos. | Media | ID de persona o credencial | Confirmación de revocación / Error |
+| **RF-11** | **Generar reporte de actividad** | El sistema debe generar un reporte de accesos (permitidos y denegados) por fecha, persona o punto. | Media | Parámetros de búsqueda (GET) | Reporte en JSON / Exportable |
+| **RF-12** | **Cerrar sesión** | El sistema debe permitir cerrar sesión, invalidando el token JWT activo. | Alta | Token de sesión | Confirmación de cierre / Error |
 
 ---
 
-## 🧩 Notas para un backend fácil (MVP)
+## 🧩 Notas adicionales
 
-- **Autenticación:** JWT en headers (`Authorization: Bearer <token>`).  
-- **Roles mínimos:** `ADMIN`, `GUARD`, `RESIDENT` (con `ADMIN` gestionando usuarios/dispositivos/zonas).  
-- **Validaciones básicas:** email único, documento único, zonas y dispositivos existentes antes de relacionar.  
-- **Estados sugeridos:** `AUTHORIZED`, `DENIED` para eventos; `ACTIVE`, `INACTIVE` para dispositivos/usuarios.  
-- **Estructura sugerida (Spring Boot):**
-  - `controller/` (REST), `service/` (negocio), `repository/` (JPA), `model/` (entidades/DTOs), `security/` (JWT).
-- **Base de datos:** 5 tablas principales para MVP: `users`, `zones`, `devices`, `access_rules`, `events` (+ `visitor_passes` si se usa RF-13).
-- **Errores JSON:** `{ "error": "mensaje", "code": "VALIDATION_ERROR" }`.
+- Todos los endpoints deben seguir buenas prácticas **RESTful**.  
+- Las operaciones críticas (registro, validación, reportes) requieren **autenticación y autorización JWT**.  
+- Los lectores o dispositivos de acceso deberán autenticarse mediante **API Keys** para realizar validaciones de QR.  
+- Los **QR temporales** tendrán un tiempo de validez máximo configurable (por ejemplo, 60 segundos).  
+- Todas las respuestas del sistema deben estar estructuradas en formato **JSON**, garantizando claridad en los mensajes de éxito o error.  
+- Cada evento de acceso debe ser **registrado automáticamente** para trazabilidad y auditoría.
 
 ---
+
+✍️ **Autor:** Johnatan Matheu Ruales Galvis
+🎓 **Proyecto académico — Ingeniería de Software, 2025**
