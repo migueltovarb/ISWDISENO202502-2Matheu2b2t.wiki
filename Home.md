@@ -26,7 +26,7 @@ Desarrollar un **API Backend RESTful** que funcione como núcleo del **Sistema I
 
 El backend se fundamenta en principios de **bajo acoplamiento**, **alta cohesión** y **arquitectura limpia**, asegurando un diseño orientado a la **seguridad, mantenibilidad y escalabilidad**.  
 Su diseño modular permitirá futuras integraciones con sistemas biométricos, controladores de acceso físicos o aplicaciones móviles complementarias.
----
+--
 # 🧠 Historias de Usuario – Sistema Inteligente de Control de Acceso a Edificios (SICAE)
 
 ---
@@ -53,13 +53,11 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 
 ---
 
-## 🚪 Módulo 3: Puntos de Acceso y Validación
+## 🚪 Módulo 3: Validación de Acceso
 
 | ID | Historia de Usuario | Descripción | Criterios de Aceptación | Prioridad |
 |----|----------------------|--------------|--------------------------|------------|
-| **HU009** | **Registrar punto de acceso** | Como administrador, quiero registrar los puntos de acceso del edificio (puertas, torniquetes), para controlar y monitorear las entradas. | - El formulario debe incluir: Nombre del punto, Ubicación y Tipo. <br> - El sistema debe permitir editar o eliminar puntos. <br> - Validar que no se dupliquen nombres. | Must Have |
 | **HU010** | **Validar QR en el punto de acceso** | Como dispositivo lector, quiero enviar el código QR escaneado al backend, para validar si la persona tiene permiso de ingreso. | - El lector debe enviar el QR al endpoint de validación. <br> - El backend verifica autenticidad, expiración y uso del token. <br> - Devuelve respuesta: “Acceso permitido” o “Acceso denegado” con motivo. <br> - Registrar el resultado en la tabla de eventos. | Must Have |
-| **HU011** | **Sincronizar dispositivos de acceso** | Como administrador, quiero sincronizar los puntos de acceso con el sistema, para mantener actualizada la lista de lectores activos. | - Cada punto de acceso debe tener una clave de autenticación (API Key). <br> - El sistema debe permitir actualizar o desactivar dispositivos. | Should Have |
 
 ---
 
@@ -80,7 +78,7 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 | **HU015** | **Generar reporte de accesos** | Como administrador, quiero generar reportes detallados de accesos por día, semana o mes, para análisis y control. | - Permitir seleccionar rango de fechas. <br> - Mostrar totales de accesos permitidos y denegados. <br> - Opción para exportar el reporte. | Should Have |
 | **HU016** | **Gestión de roles y permisos** | Como administrador, quiero definir los roles del sistema (Administrador, Seguridad, Visitante), para controlar qué acciones puede realizar cada usuario. | - El sistema debe restringir funciones según el rol. <br> - Solo los administradores pueden modificar roles o permisos. | Must Have |
 | **HU017** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - Registrar la alerta como evento crítico. | Could Have |
----
+--
 # 🛠 Alcance y Funcionalidades Clave
 
 El sistema **SICAE (Sistema Inteligente de Control de Acceso a Edificios)** ofrecerá soporte para las siguientes operaciones principales:
