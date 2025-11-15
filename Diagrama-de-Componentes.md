@@ -1,1 +1,1 @@
-![Component Diagram1](https://github.com/user-attachments/assets/b2cc1cbf-bfdf-472f-a64e-7eedd397bb71)
+![digarma final](https://github.com/user-attachments/assets/3e0fb5e6-b8cf-4c37-911a-027c6358c9f9)
