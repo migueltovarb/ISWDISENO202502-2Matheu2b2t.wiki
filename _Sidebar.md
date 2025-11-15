@@ -8,8 +8,6 @@
 
 ## 🏠 **Inicio**
 - [🔹 **Home**](Home)
-- [📋 **Alcance del Proyecto**](Home#alcance-y-funcionalidades-clave)
-- [💻 **Stack Tecnológico**](Home#tecnologías-y-arquitectura)
 
 ## 📚 **Documentación de Requisitos**
 - [📖 **Catálogo de Historias de Usuario**](Catálogo-de-Historias-de-Usuario)
