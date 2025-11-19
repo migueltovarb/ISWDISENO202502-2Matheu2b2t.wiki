@@ -98,8 +98,20 @@ Consulta del histórico de accesos y validaciones.
 
 ---
 ## 🗄️ En Base De Datos
-- **🗃️ Collections**
+- **⛁ Collections**
 <img width="839" height="539" alt="Captura de pantalla 2025-11-19 a la(s) 2 34 23 p m" src="https://github.com/user-attachments/assets/e35787d5-d960-47c6-85dc-12fe5cc5675d" />
+
+- **✅ credenciales**
+<img width="839" height="777" alt="Captura de pantalla 2025-11-19 a la(s) 2 37 35 p m" src="https://github.com/user-attachments/assets/f3b5f635-c389-4548-8c88-92f44dfb173b" />
+
+- **🎟️ eventos acceso**
+<img width="839" height="777" alt="Captura de pantalla 2025-11-19 a la(s) 2 38 45 p m" src="https://github.com/user-attachments/assets/8ddb5c46-fd5e-4be3-b72e-0da8681f0442" />
+
+- **▸ puntos_acceso**
+<img width="839" height="777" alt="Captura de pantalla 2025-11-19 a la(s) 2 40 13 p m" src="https://github.com/user-attachments/assets/12231f48-e73c-460f-9a01-e168b3321884" />
+
+- **👤 usuarios**
+<img width="839" height="777" alt="Captura de pantalla 2025-11-19 a la(s) 2 40 59 p m" src="https://github.com/user-attachments/assets/79f296cd-baeb-4772-a83e-cc094f040a1f" />
 
 ---
 ✍️ **Autor:** Johnatan Matheu Ruales Galvis  
