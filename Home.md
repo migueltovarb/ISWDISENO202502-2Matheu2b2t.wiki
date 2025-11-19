@@ -152,4 +152,4 @@ El frontend consume el contexto `SicaeContext` que orquesta todos los servicios 
 
 ✍️ **Autor:** Johnatan Matheu Ruales Galvis  
 🎓 **Proyecto académico — Ingeniería de Software, 2025**  
-📆 **Estado:** En desarrollo activo (frontend + backend + diseño de despliegue)
+📆 **Estado:** En desarrollo activo (frontend + backend )
