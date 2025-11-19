@@ -65,7 +65,6 @@
   <p>👨‍💻 <strong>Desarrollador</strong></p>
   <p><strong>Johnatan Matheu Ruales Galvis</strong></p>
   <p><strong>Johnatan.ruales@campusucc.edu.co</strong></p>
-  <p>ℹ️ <strong>[linkedin](https://www.linkedin.com/in/matheu-ruales-32221a331/)</strong></p>
   <p>Ingeniería de Software · 2025</p>
   <hr>
   <img src="https://img.shields.io/badge/Estado-En%20Desarrollo-yellow?style=flat-square">
