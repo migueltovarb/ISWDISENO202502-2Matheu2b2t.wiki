@@ -80,84 +80,76 @@ Su diseño modular permitirá futuras integraciones con sistemas biométricos, c
 | **HU015** | **Notificaciones de seguridad** | Como administrador, quiero recibir notificaciones en caso de múltiples accesos denegados, **entradas sin salida registrada**, para tomar medidas preventivas. | - El sistema debe enviar una alerta (email o notificación en pantalla). <br> - **Alertar sobre personas con mucho tiempo de permanencia o entradas sin salida**. <br> - Registrar la alerta como evento crítico. | Could Have |
 
 ---
+---
 # 🛠 Alcance y Funcionalidades Clave
 
-El sistema **SICAE (Sistema Inteligente de Control de Acceso a Edificios)** ofrecerá soporte para las siguientes operaciones principales:
+El sistema **SICAE (Sistema Inteligente de Control de Acceso a Edificios)** permite controlar los accesos mediante credenciales QR de un solo uso.
 
 ### 👤 Gestión de Usuarios
-- Registro y autenticación segura de administradores, personal de seguridad y visitantes.  
-- Recuperación y actualización de credenciales personales.  
-- Control de roles y permisos de acceso (Administrador, Seguridad, Visitante).
+- Registro y autenticación de administradores, personal de seguridad y visitantes mediante la API `/api/auth`.
+- Actualización de datos personales y gestión de roles (`ADMIN`, `SEGURIDAD`, `VISITANTE`).
+- Sesiones seguras con tokens **JWT**, emitidos y validados desde Spring Security.
 
 ### 🧾 Gestión de Personas y Credenciales
-- Registro de personas (empleados, contratistas o visitantes).  
-- Generación de **códigos QR temporales de un solo uso** como credenciales digitales de acceso.  
-- Revocación o reactivación de credenciales activas.  
-- Consulta de credenciales activas y su historial.
+- Alta de personas (empleados, contratistas, visitantes) con sus datos y tipo (empleado/visitante/contratista).
+- Emisión de **credenciales QR temporales** (vigencia configurable, uso único).
+- Revocación o expiración de credenciales y consulta del historial en MongoDB.
 
 ### 🚪 Gestión de Puntos de Acceso
-- Registro y administración de puntos de acceso (puertas, torniquetes o estaciones de entrada).  
-- Configuración de identificadores y ubicación física de cada punto.  
-- Validación de autenticidad de los dispositivos lectores mediante API Keys.
+- Registro de puertas, torniquetes o puntos de control (nombre, ubicación, tipo).
+- Asignación de API keys o identificadores para validar lectores físicos.
 
 ### 🔍 Validación de Accesos
-- Recepción y validación de códigos QR enviados desde los dispositivos de acceso.  
-- Verificación de vigencia, autenticidad y uso del token QR.  
-- Registro automático del evento (fecha, hora, resultado, motivo).  
-- Respuesta inmediata al lector: **“Acceso permitido”** o **“Acceso denegado”**.
+- Endpoint público `/api/credenciales/validar` que recibe el QR, valida vigencia y marca un solo uso.
+- Registro automático del evento con resultado (PERMITIDO/DENEGADO), motivo, lector e IP.
 
-### 📊 Registro y Reportes de Eventos
-- Almacenamiento de todos los intentos de acceso (exitosos o fallidos).  
-- Filtros por persona, fecha, punto de acceso o resultado.  
-- Generación de reportes de actividad y exportación a formatos estándar (CSV o PDF).  
-- Tablero visual (dashboard) con métricas de actividad general.
+### 📊 Eventos y Reportes
+- Persistencia de todos los intentos en `eventos_acceso`.
+- Filtros por persona, fecha, resultado y punto de acceso desde el frontend React.
+- Dashboard con métricas y listado exportable (CSV/PDF planificado).
 
-### 🔐 Seguridad y Autenticación
-- Implementación de **tokens JWT** para sesiones seguras y comunicación autenticada.  
-- Protección de endpoints sensibles según el rol del usuario.  
-- Control de expiración y revocación de sesiones activas.  
-- Comunicación cifrada entre frontend, backend y dispositivos lectores.
-
-Cada módulo será probado mediante peticiones **GET**, **POST**, **PUT** y **DELETE** desde herramientas como **Postman**, simulando el consumo de la API y validando su comportamiento esperado.
+### 🔐 Seguridad End-to-End
+- JWT + Spring Security para autorización basada en rol.
+- Cifrado TLS/HTTPS entre front (React/Vite), backend (Spring Boot) y MongoDB Atlas/local.
+- Control de expiración de sesiones y renovación de tokens.
 
 ---
 
 # 💻 Tecnologías y Arquitectura
 
-El backend de **SICAE** está construido utilizando tecnologías modernas orientadas a servicios distribuidos y escalables:
-
 | Componente | Tecnología | Descripción |
-|-------------|-------------|-------------|
-| **Lenguaje** | Java 17 | Lenguaje principal del backend |
-| **Framework** | Spring Boot | Framework para desarrollo rápido de APIs REST |
-| **Gestor de dependencias** | Maven | Administración de librerías y dependencias |
-| **Base de Datos** | PostgreSQL | Almacenamiento relacional de personas, accesos y credenciales |
-| **Frontend** | React + TypeScript | Interfaz web de administración y generación de QR |
-| **Pruebas y peticiones** | Postman | Validación de endpoints REST y flujo de datos |
-| **Control de versiones** | Git & GitHub | Repositorio colaborativo y versionamiento del código |
-| **Contenedores (futuro)** | Docker | Despliegue de servicios en entornos portables |
-| **Seguridad** | JWT + HTTPS | Autenticación y transporte seguro de información |
+|------------|------------|-------------|
+| **Lenguaje backend** | Java 17 | Base del proyecto SICAE-back |
+| **Framework** | Spring Boot 3, Spring Security, Spring Data MongoDB | API REST, seguridad y persistencia |
+| **Base de datos** | MongoDB 6.x (Atlas / Docker) | Colecciones: `usuarios`, `personas`, `credenciales`, `eventos_acceso`, `puntos_acceso` |
+| **Frontend** | React 19 + TypeScript + Vite | SPA para administración, lector y reportes |
+| **Estilos** | CSS modular (App.css) | Diseño inspirado en dashboard moderno |
+| **Gestor de dependencias** | Maven (backend) · npm (frontend) | Construcción y scripts |
+| **Pruebas de API** | Postman / REST Client | Validación manual de endpoints |
+| **Control de versiones** | Git (GitHub) | Repositorio académico |
+| **Seguridad** | JWT, HTTPS, filtros CORS | Autenticación y transporte seguro |
+| **Infraestructura actual** | Dev Server local (Node/Vite) + Spring Boot + MongoDB local/Atlas | Ambiente de desarrollo |
 
-El sistema sigue una **arquitectura en capas**:
-- **Capa de Controladores (API REST):** recibe y procesa las peticiones HTTP.  
-- **Capa de Servicio:** implementa la lógica de negocio y validación de accesos.  
-- **Capa de Persistencia:** maneja la interacción con la base de datos a través de JPA/Hibernate.  
-- **Capa de Seguridad:** gestiona la autenticación, autorización y emisión de tokens.  
+### Arquitectura en capas del backend
 
-Esta estructura permite mantener **bajo acoplamiento, alta cohesión** y facilita futuras integraciones con dispositivos físicos, aplicaciones móviles o sistemas biométricos.
+1. **Controladores (`controller`)**: exponen endpoints `/api/auth`, `/api/credenciales`, `/api/puntos-acceso`, etc.
+2. **Servicios (`service`)**: lógica de negocio (AuthService, CredencialService, PuntoAccesoService…).
+3. **Persistencia (`repository`)**: interfaces MongoRepository para cada colección.
+4. **Seguridad**: filtros JWT, `SecurityConfig`, `AuthenticationManager`.
+
+El frontend consume el contexto `SicaeContext` que orquesta todos los servicios REST y mantiene estado compartido (usuarios, personas, credenciales, eventos, puntos).
 
 ---
 
 # 🚧 Estado Actual
 
-El proyecto se encuentra actualmente en **fase de desarrollo del backend**.  
-Se han definido los **requerimientos funcionales**, las **historias de usuario** y los **diagramas UML base** (Contexto, Componentes y Clases).  
-En esta etapa se implementan los endpoints principales para la gestión de usuarios, credenciales QR y registro de eventos de acceso.
-
-La wiki se actualizará constantemente conforme avance el desarrollo, la integración del frontend y la conexión con los dispositivos de validación.
+- **Backend**: endpoints principales implementados (auth, persona, credencial, lector, eventos, puntos). Validación QR con control de ENTRADA/SALIDA y registro automático de eventos.
+- **Frontend**: SPA funcional (dashboard, lector QR con `@zxing/browser`, gestión de usuarios/personas, emisión de QR, reportería básica).
+- **Documentación UML**: diagramas de clases, desarrollo (back y front) y despliegue actualizados.
+- **Pendiente**: refinamiento de reportes (exportación), automatización de pruebas e integración final con hardware de lectores.
 
 ---
 
 ✍️ **Autor:** Johnatan Matheu Ruales Galvis  
 🎓 **Proyecto académico — Ingeniería de Software, 2025**  
-📆 **Estado:** En desarrollo
+📆 **Estado:** En desarrollo activo (frontend + backend + diseño de despliegue)
