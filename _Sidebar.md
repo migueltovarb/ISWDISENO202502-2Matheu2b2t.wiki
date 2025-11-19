@@ -52,8 +52,8 @@
 - [HU015 — Notificaciones](HU015-Notificaciones-de-seguridad)
 
 ---
-### 🌐 **Endpoints y API**
-- [💻 **Diagrama de Desarrollo Backend**](Diagrama-De-Desarrollo-Backend)
+### ⚙️ **Test Backend**
+- 🌐 **Endpoints y API**](Documentación-de-API)
 
 ---
 
