@@ -52,7 +52,7 @@
 - [HU015 — Notificaciones](HU015-Notificaciones-de-seguridad)
 
 ---
-### 📈 **Módulo 5: Reportes y Admin**
+### 📈 **[🌐 Endpoints y API**
 - [💻 **Diagrama de Desarrollo Backend**](Diagrama-De-Desarrollo-Backend)
 
 ---
