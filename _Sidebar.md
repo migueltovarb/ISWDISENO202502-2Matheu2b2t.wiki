@@ -59,14 +59,20 @@
 
 <div align="center">
   <hr>
-  <p><strong>🛠️ Desarrollo</strong></p>
-  <p><em>Spring Boot 3 | React | MongoDB | JWT</em></p>
+  <p><strong>🛠️ Stack principal</strong></p>
+  <p><em>Spring Boot 3 · React · MongoDB · JWT</em></p>
   <hr>
+
   <p>👨‍💻 <strong>Desarrollador</strong></p>
   <p><strong>Johnatan Matheu Ruales Galvis</strong></p>
-  <p><strong>Johnatan.ruales@campusucc.edu.co</strong></p>
-  <p>[linkedin](https://www.linkedin.com/in/matheu-ruales-32221a331/)</p>
-  <p>Ingeniería de Software · 2025</p>
+  <p>📧 <a href="mailto:Johnatan.ruales@campusucc.edu.co">
+    Johnatan.ruales@campusucc.edu.co
+  </a></p>
+  <p>🔗 <a href="https://www.linkedin.com/in/matheu-ruales-32221a331/" target="_blank">
+    LinkedIn · Matheu Ruales
+  </a></p>
+  <p>🎓 Ingeniería de Software · 2025</p>
+
   <hr>
   <img src="https://img.shields.io/badge/Estado-En%20Desarrollo-yellow?style=flat-square">
   <img src="https://img.shields.io/badge/Versión-1.0.0-blue?style=flat-square">
