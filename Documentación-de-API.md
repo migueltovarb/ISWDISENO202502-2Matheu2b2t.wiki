@@ -98,6 +98,7 @@ Consulta del histórico de accesos y validaciones.
 
 ---
 ## 🗄️ En Base De Datos
+- **🗃️ Collections**
 <img width="839" height="539" alt="Captura de pantalla 2025-11-19 a la(s) 2 34 23 p m" src="https://github.com/user-attachments/assets/e35787d5-d960-47c6-85dc-12fe5cc5675d" />
 
 ---
