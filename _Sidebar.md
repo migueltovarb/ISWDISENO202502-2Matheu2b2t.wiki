@@ -53,9 +53,7 @@
 
 ---
 ### 📈 **Módulo 5: Reportes y Admin**
-- [HU013 — Generar reportes](HU013-Generar-reporte-de-accesos)
-- [HU014 — Gestión de roles](HU014-Gestión-de-roles-y-permisos)
-- [HU015 — Notificaciones](HU015-Notificaciones-de-seguridad)
+- [💻 **Diagrama de Desarrollo Backend**](Diagrama-De-Desarrollo-Backend)
 
 ---
 
