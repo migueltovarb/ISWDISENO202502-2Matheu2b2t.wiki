@@ -20,7 +20,7 @@
 - [🌐 **Diagrama de Contexto**](Diagrama-de-Contexto)
 - [🧩 **Diagrama de Componentes**](Diagrama-de-Componentes)
 - [📊 **Diagrama de Clases**](Diagrama-de-clases)
-- [📊 **Diagrama de Clases**](Diagrama-De-Desarrollo)
+- [💻 **Diagrama de Desarrollo**](Diagrama-De-Desarrollo)
 - [🚀 **Diagrama de Despliegue**](Diagrama-De-Despliegue)
 
 ## 📝 **Historias de Usuario Detalladas**
