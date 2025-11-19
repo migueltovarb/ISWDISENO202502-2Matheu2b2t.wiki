@@ -1,1 +1,1 @@
-![DiagramaDesarrolloFront](https://github.com/user-attachments/assets/68f4d66f-0ea1-498b-8214-6b326c47036d)
+![digrama de desarrollo front](https://github.com/user-attachments/assets/fcf840f9-a1a1-4d52-a059-5aaab613eb1a)
